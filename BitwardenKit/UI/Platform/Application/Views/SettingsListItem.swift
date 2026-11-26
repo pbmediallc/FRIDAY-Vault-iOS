@@ -64,7 +64,7 @@ public struct SettingsListItem<Content: View>: View {
             }
         }
         .accessibilityIdentifier(accessibilityIdentifier ?? "")
-        .background(SharedAsset.Colors.backgroundSecondary.swiftUIColor)
+        .fridayFieldBackground(cornerRadius: FridayGlass.cornerRadius)
     }
 
     // MARK: Initialization

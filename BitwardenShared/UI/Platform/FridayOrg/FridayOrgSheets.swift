@@ -40,7 +40,7 @@ struct FridayAccessRow: View {
             }
         }
         .padding(12)
-        .background(RoundedRectangle(cornerRadius: FridayVaultDesign.cornerCard, style: .continuous).fill(FridayAdmin.rowFill).overlay(RoundedRectangle(cornerRadius: FridayVaultDesign.cornerCard, style: .continuous).stroke(FridayVaultDesign.edge)))
+        .fridayGlassCard()
         .sheet(isPresented: $choosing) {
             FridayMenuSheet(menu: FridayMenu(title: "BERECHTIGUNG", items: OrgPermission.allCases.map { permission in
                 FridayMenuItem(title: permission.title, symbol: symbol(permission)) { access?.permission = permission }
@@ -231,7 +231,7 @@ struct FridayMemberSheet: View {
                     }
                     .tint(FridayVaultDesign.cyan)
                     .padding(12)
-                    .background(RoundedRectangle(cornerRadius: FridayVaultDesign.cornerCard, style: .continuous).fill(FridayAdmin.rowFill).overlay(RoundedRectangle(cornerRadius: FridayVaultDesign.cornerCard, style: .continuous).stroke(FridayVaultDesign.edge)))
+                    .fridayGlassCard()
                 }
             }
         } footer: {

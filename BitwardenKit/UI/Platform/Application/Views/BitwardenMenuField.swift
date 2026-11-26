@@ -83,12 +83,7 @@ public struct BitwardenMenuField<
 
             footerView()
         }
-        .background(
-            isEnabled
-                ? SharedAsset.Colors.backgroundSecondary.swiftUIColor
-                : SharedAsset.Colors.backgroundSecondaryDisabled.swiftUIColor,
-        )
-        .clipShape(RoundedRectangle(cornerRadius: 8))
+        .fridayFieldBackground(isEnabled: isEnabled)
     }
 
     // MARK: Private views
@@ -347,7 +342,7 @@ public struct BitwardenMenuField<
     @ViewBuilder
     private func footerView() -> some View {
         if let footerContent {
-            Divider()
+            FridayGlassDivider()
                 .padding(.leading, 16)
             Group {
                 if let footerContent = footerContent as? Text {

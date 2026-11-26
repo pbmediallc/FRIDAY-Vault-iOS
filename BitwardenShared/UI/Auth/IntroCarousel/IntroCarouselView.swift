@@ -49,15 +49,7 @@ struct IntroCarouselView: View {
                 }
                 .dynamicTypeSize(...DynamicTypeSize.xxxLarge)
                 .padding(12)
-                .background(
-                    RoundedRectangle(cornerRadius: FridayVaultDesign.cornerCard)
-                        .fill(FridayVaultDesign.panel)
-                        .overlay(
-                            RoundedRectangle(cornerRadius: FridayVaultDesign.cornerCard)
-                                .stroke(FridayVaultDesign.edge.opacity(0.85), lineWidth: 1),
-                        ),
-                )
-                .shadow(color: FridayVaultDesign.cyan.opacity(0.12), radius: 18, y: 8)
+                .fridayGlassCard()
                 .padding(.horizontal, 16)
                 .padding(.vertical, 12)
             }

@@ -130,10 +130,7 @@ struct VaultListItemRowView: View {
             .padding(.horizontal, 16)
 
             if store.state.hasDivider {
-                Rectangle()
-                    .frame(height: 1)
-                    .frame(maxWidth: .infinity)
-                    .foregroundStyle(FridayVaultDesign.separator)
+                FridayGlassDivider()
                     .padding(.leading, 22 + 16 + 16)
             }
         }

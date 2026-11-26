@@ -36,12 +36,7 @@ public struct BitwardenField<Content: View, AccessoryContent: View, FooterConten
             footerView()
         }
         .padding(.leading, 16)
-        .background(
-            isEnabled
-                ? SharedAsset.Colors.backgroundSecondary.swiftUIColor
-                : SharedAsset.Colors.backgroundSecondaryDisabled.swiftUIColor,
-        )
-        .clipShape(RoundedRectangle(cornerRadius: 8))
+        .fridayFieldBackground(isEnabled: isEnabled)
     }
 
     // MARK: Initialization
@@ -133,7 +128,7 @@ public struct BitwardenField<Content: View, AccessoryContent: View, FooterConten
             .padding(.trailing, 16)
             .frame(maxWidth: .infinity, alignment: .leading)
             .background(alignment: .top) {
-                Divider()
+                FridayGlassDivider()
             }
         }
     }

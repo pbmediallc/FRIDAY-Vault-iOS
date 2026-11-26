@@ -296,8 +296,7 @@ private struct VaultAutofillListSearchableView: View {
                 }
             }
         }
-        .background(SharedAsset.Colors.backgroundSecondary.swiftUIColor)
-        .clipShape(RoundedRectangle(cornerRadius: 10))
+        .fridayGlassCard()
     }
 
     /// A view that displays the empty vault interface.

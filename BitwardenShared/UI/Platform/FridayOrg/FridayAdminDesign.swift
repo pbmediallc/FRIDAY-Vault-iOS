@@ -11,6 +11,7 @@ enum FridayAdmin {
     static let red = Color(red: 1.0, green: 0.31, blue: 0.4)
     static var cardFill: Color { FridayVaultDesign.panel.opacity(0.94) }
     static var rowFill: Color { FridayVaultDesign.elevated.opacity(0.6) }
+    static let iconCorner: CGFloat = 10
 
     /// Buchstaben für einen Avatar aus Name, E-Mail oder Hostname.
     static func initials(_ text: String) -> String {
@@ -133,9 +134,9 @@ struct FridayAdminRow<Trailing: View>: View {
                     FridayAvatar(initials: initials, size: 42, statusColor: statusColor)
                 } else {
                     ZStack {
-                        RoundedRectangle(cornerRadius: FridayVaultDesign.cornerCard, style: .continuous)
+                        RoundedRectangle(cornerRadius: FridayAdmin.iconCorner, style: .continuous)
                             .fill(accent.opacity(0.1))
-                            .overlay(RoundedRectangle(cornerRadius: FridayVaultDesign.cornerCard, style: .continuous).stroke(accent.opacity(0.35)))
+                            .overlay(RoundedRectangle(cornerRadius: FridayAdmin.iconCorner, style: .continuous).stroke(accent.opacity(0.35)))
                         Image(systemName: symbol ?? "square")
                             .font(.system(size: 17, weight: .light))
                             .foregroundStyle(accent)
@@ -174,11 +175,7 @@ struct FridayAdminRow<Trailing: View>: View {
             }
         }
         .padding(12)
-        .background(
-            RoundedRectangle(cornerRadius: FridayVaultDesign.cornerCard, style: .continuous)
-                .fill(FridayAdmin.rowFill)
-                .overlay(RoundedRectangle(cornerRadius: FridayVaultDesign.cornerCard, style: .continuous).stroke(FridayVaultDesign.edge, lineWidth: 1))
-        )
+        .fridayGlassCard()
     }
 }
 
@@ -209,11 +206,8 @@ struct FridayCard<Content: View>: View {
             content()
         }
         .padding(16)
-        .background(
-            RoundedRectangle(cornerRadius: FridayVaultDesign.cornerCard, style: .continuous)
-                .fill(FridayAdmin.cardFill)
-                .overlay(RoundedRectangle(cornerRadius: FridayVaultDesign.cornerCard, style: .continuous).stroke(accent.opacity(0.4), lineWidth: 1))
-        )
+        .fridayGlassCard()
+        .overlay(RoundedRectangle(cornerRadius: FridayGlass.cornerRadius, style: .continuous).stroke(accent.opacity(0.4), lineWidth: 1))
     }
 }
 
@@ -249,11 +243,8 @@ struct FridayBanner: View {
             }
         }
         .padding(14)
-        .background(
-            RoundedRectangle(cornerRadius: FridayVaultDesign.cornerCard, style: .continuous)
-                .fill(FridayAdmin.cardFill)
-                .overlay(RoundedRectangle(cornerRadius: FridayVaultDesign.cornerCard, style: .continuous).stroke(tint.opacity(0.45), lineWidth: 1))
-        )
+        .fridayGlassCard()
+        .overlay(RoundedRectangle(cornerRadius: FridayGlass.cornerRadius, style: .continuous).stroke(tint.opacity(0.45), lineWidth: 1))
     }
 }
 
@@ -276,11 +267,8 @@ struct FridayStatTile: View {
         .padding(.horizontal, 12)
         .padding(.vertical, 10)
         .frame(maxWidth: .infinity, alignment: .leading)
-        .background(
-            RoundedRectangle(cornerRadius: FridayVaultDesign.cornerCard, style: .continuous)
-                .fill(FridayAdmin.rowFill)
-                .overlay(RoundedRectangle(cornerRadius: FridayVaultDesign.cornerCard, style: .continuous).stroke(color.opacity(0.35)))
-        )
+        .fridayGlassCard()
+        .overlay(RoundedRectangle(cornerRadius: FridayGlass.cornerRadius, style: .continuous).stroke(color.opacity(0.35)))
     }
 }
 
@@ -423,11 +411,7 @@ struct FridayMenuSheet: View {
                         .foregroundStyle(item.destructive ? FridayAdmin.red : (item.disabled ? FridayVaultDesign.secondary : FridayVaultDesign.text))
                         .padding(.horizontal, 14)
                         .padding(.vertical, 13)
-                        .background(
-                            RoundedRectangle(cornerRadius: FridayVaultDesign.cornerCard, style: .continuous)
-                                .fill(FridayAdmin.rowFill)
-                                .overlay(RoundedRectangle(cornerRadius: FridayVaultDesign.cornerCard, style: .continuous).stroke(FridayVaultDesign.edge))
-                        )
+                        .fridayGlassCard()
                     }
                     .buttonStyle(.plain)
                     .disabled(item.disabled)
@@ -477,9 +461,9 @@ struct FridaySheet<Content: View, Footer: View>: View {
                         FridayAvatar(initials: initials, size: 48, statusColor: nil)
                     } else {
                         ZStack {
-                            RoundedRectangle(cornerRadius: FridayVaultDesign.cornerCard, style: .continuous)
+                            RoundedRectangle(cornerRadius: FridayAdmin.iconCorner, style: .continuous)
                                 .fill(FridayVaultDesign.cyan.opacity(0.1))
-                                .overlay(RoundedRectangle(cornerRadius: FridayVaultDesign.cornerCard, style: .continuous).stroke(FridayVaultDesign.cyan.opacity(0.35)))
+                                .overlay(RoundedRectangle(cornerRadius: FridayAdmin.iconCorner, style: .continuous).stroke(FridayVaultDesign.cyan.opacity(0.35)))
                             Image(systemName: symbol ?? "gearshape")
                                 .font(.system(size: 20, weight: .light))
                                 .foregroundStyle(FridayVaultDesign.cyan)

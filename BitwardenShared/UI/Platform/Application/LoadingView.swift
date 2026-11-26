@@ -36,12 +36,7 @@ struct LoadingView<T: Equatable & Sendable, Contents: View, ErrorView: View>: Vi
                 }
                 .padding(28)
                 .frame(maxWidth: 320)
-                .background(FridayVaultDesign.panel.opacity(0.96))
-                .clipShape(RoundedRectangle(cornerRadius: FridayVaultDesign.cornerCard, style: .continuous))
-                .overlay {
-                    RoundedRectangle(cornerRadius: FridayVaultDesign.cornerCard, style: .continuous)
-                        .stroke(FridayVaultDesign.edge, lineWidth: 1)
-                }
+                .fridayGlassCard()
             }
             .frame(maxWidth: .infinity, maxHeight: .infinity)
             .accessibilityElement(children: .combine)

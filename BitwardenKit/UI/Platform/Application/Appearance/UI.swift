@@ -89,10 +89,15 @@ public enum UI {
 
         UIBarButtonItem.appearance().tintColor = SharedAsset.Colors.textInteraction.color
 
-        // Make the tab bar opaque.
+        // F.R.I.D.A.Y. glass tab bar (web vault 25.09.2026): on iOS 26 the system Liquid Glass bar,
+        // before that a blurred bar with the same tint as the glass cards.
         let tabBarAppearance = UITabBarAppearance()
-        tabBarAppearance.configureWithOpaqueBackground()
-        tabBarAppearance.backgroundColor = SharedAsset.Colors.backgroundSecondary.color
+        tabBarAppearance.configureWithDefaultBackground()
+        if #unavailable(iOS 26) {
+            tabBarAppearance.backgroundEffect = UIBlurEffect(style: .systemUltraThinMaterial)
+            tabBarAppearance.backgroundColor = UIColor(FridayGlass.tint)
+            tabBarAppearance.shadowColor = UIColor(FridayGlass.edge)
+        }
         tabBarAppearance.compactInlineLayoutAppearance.normal.badgeBackgroundColor = iconBadgeBackground
         tabBarAppearance.compactInlineLayoutAppearance.normal.badgeTextAttributes = iconBadgeTextAttributes
         tabBarAppearance.compactInlineLayoutAppearance.selected.titleTextAttributes = [

@@ -776,7 +776,7 @@ private struct FridayOrgPoliciesSection: View {
                     .disabled(store.isBusy)
                 }
                 .padding(12)
-                .background(RoundedRectangle(cornerRadius: FridayVaultDesign.cornerCard, style: .continuous).fill(FridayAdmin.rowFill).overlay(RoundedRectangle(cornerRadius: FridayVaultDesign.cornerCard, style: .continuous).stroke(FridayVaultDesign.edge)))
+                .fridayGlassCard()
             }
         }
     }

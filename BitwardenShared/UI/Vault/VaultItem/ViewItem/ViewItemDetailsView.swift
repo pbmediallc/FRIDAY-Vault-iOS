@@ -80,8 +80,7 @@ struct ViewItemDetailsView: View { // swiftlint:disable:this type_body_length
                         .frame(maxWidth: .infinity, minHeight: 28, alignment: .leading)
                         .padding(.horizontal, 16)
                         .padding(.vertical, 8)
-                        .background(SharedAsset.Colors.backgroundSecondary.swiftUIColor)
-                        .clipShape(RoundedRectangle(cornerRadius: 10))
+                        .fridayGlassCard()
                     } else {
                         BitwardenField(title: customField.name) {
                             switch customField.type {

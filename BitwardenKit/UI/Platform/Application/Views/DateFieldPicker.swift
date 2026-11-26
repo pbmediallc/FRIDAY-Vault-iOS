@@ -53,14 +53,14 @@ public struct DateFieldPicker: View {
             headerRow()
 
             if isExpanded {
-                Divider()
+                FridayGlassDivider()
                 datePicker()
                     .padding(.horizontal, 16)
                     .padding(.vertical, 8)
             }
 
             if let footer {
-                Divider()
+                FridayGlassDivider()
                 Text(footer)
                     .styleGuide(.footnote, includeLinePadding: false, includeLineSpacing: false)
                     .foregroundColor(SharedAsset.Colors.textSecondary.swiftUIColor)
@@ -69,12 +69,7 @@ public struct DateFieldPicker: View {
                     .frame(maxWidth: .infinity, alignment: .leading)
             }
         }
-        .background(
-            isEnabled
-                ? SharedAsset.Colors.backgroundSecondary.swiftUIColor
-                : SharedAsset.Colors.backgroundSecondaryDisabled.swiftUIColor,
-        )
-        .clipShape(RoundedRectangle(cornerRadius: 8))
+        .fridayFieldBackground(isEnabled: isEnabled)
         .accessibilityIdentifier(accessibilityIdentifier ?? "DateFieldPicker")
     }
 

@@ -68,7 +68,7 @@ public struct SettingsPickerField: View {
             }
 
             if footer != nil {
-                Divider()
+                FridayGlassDivider()
                     .padding(.leading, 16)
             }
 
@@ -77,7 +77,7 @@ public struct SettingsPickerField: View {
                     .frame(maxWidth: .infinity)
 
                 if footer != nil {
-                    Divider()
+                    FridayGlassDivider()
                         .padding(.leading, 16)
                 }
             }
@@ -90,7 +90,7 @@ public struct SettingsPickerField: View {
                     .frame(maxWidth: .infinity, alignment: .leading)
             }
         }
-        .background(SharedAsset.Colors.backgroundSecondary.swiftUIColor)
+        .fridayFieldBackground(cornerRadius: FridayGlass.cornerRadius)
     }
 
     // MARK: Initialization

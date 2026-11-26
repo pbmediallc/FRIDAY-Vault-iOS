@@ -1,3 +1,4 @@
+import BitwardenKit
 import BitwardenResources
 import SwiftUI
 
@@ -61,8 +62,7 @@ extension NumberedList {
                     }
                 }
             }
-            .background(SharedAsset.Colors.backgroundSecondary.swiftUIColor)
-            .clipShape(RoundedRectangle(cornerRadius: 10))
+            .fridayGlassCard()
         }
     }
 }

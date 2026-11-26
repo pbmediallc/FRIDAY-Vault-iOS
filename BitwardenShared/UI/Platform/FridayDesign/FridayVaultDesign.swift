@@ -21,10 +21,11 @@ enum FridayVaultDesign {
     static var green: Color { SharedAsset.Colors.statusGood.swiftUIColor }
     static var text: Color { SharedAsset.Colors.textPrimary.swiftUIColor }
     static var secondary: Color { SharedAsset.Colors.textSecondary.swiftUIColor }
-    static var edge: Color { SharedAsset.Colors.strokeBorder.swiftUIColor }
+    /// Hairline like the web vault (`--fv-hairline`: cyan at 22 %), not the full-strength border color.
+    static var edge: Color { SharedAsset.Colors.strokeBorder.swiftUIColor.opacity(0.22) }
     static var separator: Color { SharedAsset.Colors.strokeDivider.swiftUIColor }
 
-    static let cornerCard: CGFloat = 10
+    static let cornerCard: CGFloat = FridayGlass.cornerRadius
     static let cornerControl: CGFloat = 8
 
     static var background: LinearGradient {

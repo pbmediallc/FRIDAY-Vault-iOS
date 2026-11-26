@@ -97,7 +97,7 @@ struct SendListItemRowView: View {
             .padding(.horizontal, 16)
 
             if store.state.hasDivider {
-                Divider()
+                FridayGlassDivider()
                     .padding(.leading, scaledIconWidth + 16 + 16)
             }
         }

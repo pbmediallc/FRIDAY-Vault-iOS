@@ -214,8 +214,7 @@ private struct MainSendListView: View {
                     )
                 }
             }
-            .background(SharedAsset.Colors.backgroundSecondary.swiftUIColor)
-            .clipShape(RoundedRectangle(cornerRadius: 10))
+            .fridayGlassCard()
         }
     }
 }

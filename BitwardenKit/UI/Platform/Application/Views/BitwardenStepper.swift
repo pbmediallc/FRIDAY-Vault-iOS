@@ -180,7 +180,7 @@ public struct BitwardenStepper<Label: View, Footer: View>: View {
     @ViewBuilder
     private func footerView() -> some View {
         if let footer {
-            Divider()
+            FridayGlassDivider()
                 .padding(.leading, 16)
 
             footer

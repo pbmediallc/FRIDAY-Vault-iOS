@@ -84,12 +84,7 @@ struct VaultUnlockView: View {
 
                 unlockForm
                     .padding(20)
-                    .background(FridayVaultDesign.panel.opacity(0.94))
-                    .clipShape(RoundedRectangle(cornerRadius: FridayVaultDesign.cornerCard, style: .continuous))
-                    .overlay {
-                        RoundedRectangle(cornerRadius: FridayVaultDesign.cornerCard, style: .continuous)
-                            .stroke(FridayVaultDesign.edge, lineWidth: 1)
-                    }
+                    .fridayGlassCard()
             }
             .scrollView(backgroundColor: .clear)
         }

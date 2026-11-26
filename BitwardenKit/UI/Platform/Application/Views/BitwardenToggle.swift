@@ -41,7 +41,7 @@ public struct BitwardenToggle<TitleContent: View, FooterContent: View>: View {
             .padding(.horizontal, 16)
 
             if footer != nil || footerContent != nil {
-                Divider()
+                FridayGlassDivider()
                     .padding(.leading, 16)
                 Group {
                     if let footer {

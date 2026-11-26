@@ -56,8 +56,7 @@ struct VaultListSectionView<Content: View>: View {
                 itemContent(item)
             }
         }
-        .background(SharedAsset.Colors.backgroundSecondary.swiftUIColor)
-        .clipShape(RoundedRectangle(cornerRadius: 10))
+        .fridayGlassCard()
     }
 
     // MARK: Initializers

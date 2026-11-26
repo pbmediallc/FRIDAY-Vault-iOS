@@ -99,12 +99,7 @@ public struct BitwardenTextField<FooterContent: View, TrailingContent: View>: Vi
             footerView
         }
         .padding(.leading, 16)
-        .background(
-            isEnabled
-                ? SharedAsset.Colors.backgroundSecondary.swiftUIColor
-                : SharedAsset.Colors.backgroundSecondaryDisabled.swiftUIColor,
-        )
-        .clipShape(RoundedRectangle(cornerRadius: 8))
+        .fridayFieldBackground(isEnabled: isEnabled)
         .accessibilityElement(children: .contain)
         .onChange(of: text) { newValue in
             if let count = pendingEchoes[newValue], count > 0 {
@@ -160,7 +155,7 @@ public struct BitwardenTextField<FooterContent: View, TrailingContent: View>: Vi
     @ViewBuilder private var footerView: some View {
         if let footer {
             VStack(alignment: .leading, spacing: 0) {
-                Divider()
+                FridayGlassDivider()
 
                 Text(footer)
                     .styleGuide(.footnote, includeLinePadding: false, includeLineSpacing: false)
@@ -178,7 +173,7 @@ public struct BitwardenTextField<FooterContent: View, TrailingContent: View>: Vi
                 .padding(.trailing, 16)
                 .frame(maxWidth: .infinity, alignment: .leading)
                 .background(alignment: .top) {
-                    Divider()
+                    FridayGlassDivider()
                 }
         }
     }
