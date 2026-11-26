@@ -47,3 +47,14 @@ Gruppen · Berichte · Richtlinien · Einstellungen — in der Formsprache der L
   Alle bisherigen Builds liefen mit `ITSAppUsesNonExemptEncryption = false`; darauf zurückgestellt.
 - `TESTFLIGHT-HOCHLADEN.command` bündelt Export, Prüfung und Upload für das jüngste Archiv.
 - Offen laut `PBMEDIA_APP_STORE_RELEASE.md`: GPL-Quelltext des exakten Builds veröffentlichen.
+
+## Neubau 26.11.2026 (Build 1.1.0 / 2026112601)
+- Anlass: Am iPhone lief noch 1.0.1 (2026082601), abgelaufen am 24.11. Die beiden 1.1.0-Builds vom
+  02.09. waren **nie der Testgruppe „PB Media Intern" zugeteilt** (Gruppe hat „alle Builds" aus) —
+  deshalb kam die Organisationsverwaltung nie aufs Handy.
+- **Nach jedem Upload den Build der Gruppe zuteilen** (ASC-API:
+  `POST /v1/betaGroups/<id>/relationships/builds`), sonst sieht TestFlight am iPhone nichts Neues.
+- TestFlight-Builds laufen nach 90 Tagen ab; dieser um den 24.02.2027.
+- Xcode 26.6 meldete „iOS 26.5 is not installed" trotz SDK: die Plattform fehlte. Behoben mit
+  `xcodebuild -downloadPlatform iOS -architectureVariant arm64` (8,5 GB).
+- Apple-Warnung 90725: ab April 2027 nur noch mit iOS-27-SDK (Xcode 27) hochladbar.
