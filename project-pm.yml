@@ -13,7 +13,7 @@ options:
       file: true 
 settings:
   MARKETING_VERSION: 1.1.0
-  CURRENT_PROJECT_VERSION: 2026112601
+  CURRENT_PROJECT_VERSION: 2026112602
 projectReferences:
   BitwardenKit:
     path: BitwardenKit.xcodeproj
