@@ -199,7 +199,7 @@ private struct SearchableVaultListView: View {
                 mapEffect: nil,
             ),
         )
-        .clipShape(RoundedRectangle(cornerRadius: 10))
+        .fridayGlassCard()
     }
 
     // MARK: Private Methods

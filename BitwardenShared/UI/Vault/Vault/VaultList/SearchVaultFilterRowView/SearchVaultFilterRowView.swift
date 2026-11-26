@@ -54,10 +54,10 @@ struct SearchVaultFilterRowView: View {
                 .padding(.horizontal, 16)
                 .padding(.vertical, 9)
                 .frame(minHeight: 60)
-                .background(SharedAsset.Colors.backgroundSecondary.swiftUIColor)
+                .fridayFieldBackground(cornerRadius: FridayGlass.cornerRadius)
 
                 if hasDivider {
-                    Divider()
+                    FridayGlassDivider()
                 }
             }
         }
