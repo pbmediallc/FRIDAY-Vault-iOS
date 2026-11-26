@@ -120,7 +120,7 @@ class SettingsPickerFieldTests: BitwardenTestCase {
             customTimeoutAccessibilityLabel: "one hour, zero minutes",
         )
 
-        XCTAssertNoThrow(try subject.inspect().find(ViewType.Divider.self))
+        XCTAssertNoThrow(try subject.inspect().find(FridayGlassDivider.self))
     }
 
     /// Tests that a divider does not exist when footer is not provided.
@@ -136,6 +136,6 @@ class SettingsPickerFieldTests: BitwardenTestCase {
             customTimeoutAccessibilityLabel: "one hour, zero minutes",
         )
 
-        XCTAssertThrowsError(try subject.inspect().find(ViewType.Divider.self))
+        XCTAssertThrowsError(try subject.inspect().find(FridayGlassDivider.self))
     }
 }
